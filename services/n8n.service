@@ -1,0 +1,19 @@
+[Unit]
+# Segundo servicio del taller: n8n desplegado con Docker.
+Description=n8n via Docker Compose
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+# El servicio se considera activo aunque el comando termine,
+# porque el contenedor queda ejecutandose en segundo plano.
+RemainAfterExit=yes
+WorkingDirectory=/home/evilnightmare010/servidores/n8n
+# Compatibilidad con docker compose v2 y docker-compose v1.
+ExecStart=/bin/bash -lc '/usr/bin/docker compose up -d || /usr/bin/docker-compose up -d'
+ExecStop=/bin/bash -lc '/usr/bin/docker compose down || /usr/bin/docker-compose down'
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

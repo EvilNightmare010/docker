@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+app/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+items.db
+*.db-journal
+.env
+n8n/data/
+.config/

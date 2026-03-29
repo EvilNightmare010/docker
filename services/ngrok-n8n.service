@@ -1,0 +1,17 @@
+[Unit]
+# Tunel publico para exponer n8n a internet.
+Description=Ngrok Tunnel for n8n
+After=network.target n8n.service
+Requires=n8n.service
+
+[Service]
+Type=simple
+# Usuario no privilegiado del entorno local.
+User=evilnightmare010
+# Publica el puerto local 5678 de n8n.
+ExecStart=/usr/local/bin/ngrok http --config /home/evilnightmare010/.config/ngrok/ngrok.yml 5678
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

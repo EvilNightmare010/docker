@@ -1,0 +1,23 @@
+[Unit]
+# Servicio principal de la API del taller.
+Description=Items API (FastAPI + SQLite)
+After=network.target
+
+[Service]
+Type=simple
+# Usuario no privilegiado que ejecuta la API.
+User=evilnightmare010
+Group=evilnightmare010
+# Directorio donde vive el proyecto y modulo app.
+WorkingDirectory=/home/evilnightmare010/servidores
+# PATH del entorno virtual para resolver dependencias Python.
+Environment="PATH=/home/evilnightmare010/servidores/.venv/bin"
+# Ruta explicita del archivo SQLite.
+Environment="DATABASE_URL=sqlite:////home/evilnightmare010/servidores/items.db"
+# Arranque de Uvicorn en puerto 8010 para evitar conflicto con otros servicios.
+ExecStart=/home/evilnightmare010/servidores/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8010
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

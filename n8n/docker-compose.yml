@@ -1,0 +1,24 @@
+services:
+  n8n:
+    # Imagen oficial de n8n.
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: n8n
+
+    # Reinicio automatico ante caidas del contenedor.
+    restart: unless-stopped
+
+    # Puerto publico local para acceder a la interfaz web.
+    ports:
+      - "5678:5678"
+
+    # Variables minimas para ejecucion en entorno local.
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - GENERIC_TIMEZONE=America/Bogota
+
+    # Persistencia de datos de n8n en carpeta local del proyecto.
+    volumes:
+      - ./data:/home/node/.n8n

@@ -1,0 +1,17 @@
+[Unit]
+# Tunel publico para exponer la API del taller a internet.
+Description=Ngrok Tunnel for Items API
+After=network.target items-api.service
+Requires=items-api.service
+
+[Service]
+Type=simple
+# Se ejecuta con el mismo usuario del proyecto.
+User=evilnightmare010
+# Publica el puerto local 8010 de la API.
+ExecStart=/usr/local/bin/ngrok http --config /home/evilnightmare010/.config/ngrok/ngrok.yml 8010
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

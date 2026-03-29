@@ -1,0 +1,13 @@
+version: 2
+# Nunca subir un token real a GitHub. Reemplazar localmente en ~/.config/ngrok/ngrok.yml
+authtoken: REEMPLAZAR_CON_TU_AUTHTOKEN
+tunnels:
+  # Tunel para la API del taller.
+  items-api:
+    proto: http
+    addr: 8010
+
+  # Tunel para el segundo servicio (n8n).
+  n8n:
+    proto: http
+    addr: 5678
