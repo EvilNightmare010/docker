@@ -7,5 +7,9 @@ app/__pycache__/
 items.db
 *.db-journal
 .env
+docker/postgresql-python/.env
+docker/postgresql-python/.venv/
+docker/postgresql-python/__pycache__/
+items_data/
 n8n/data/
 .config/

@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  whoami:
+    # Endpoint de diagnostico para validar rapido que Compose levanto un servicio web.
+    image: traefik/whoami:v1.10
+    container_name: compose-whoami
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    networks:
+      - demo_net
+
+  redis:
+    # Servicio de cache para mostrar un tercer contenedor sin interfaz web.
+    image: redis:7-alpine
+    container_name: compose-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - demo_net
+
+  web_demo:
+    # Segundo servicio web para evidencia visual adicional en el puerto 8089.
+    image: nginx:1.27-alpine
+    container_name: compose-web-demo
+    restart: unless-stopped
+    ports:
+      - "8089:80"
+    depends_on:
+      - redis
+    networks:
+      - demo_net
+
+networks:
+  demo_net:
+    driver: bridge
+
+volumes:
+  redis_data:

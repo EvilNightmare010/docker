@@ -1,23 +1,26 @@
 [Unit]
-# Servicio principal de la API del taller.
-Description=Items API (FastAPI + SQLite)
-After=network.target
+# Servicio principal de la API del taller ejecutada en contenedor Docker.
+Description=Items API Container (FastAPI + SQLite)
+Requires=docker.service
+After=docker.service network-online.target
 
 [Service]
 Type=simple
-# Usuario no privilegiado que ejecuta la API.
-User=evilnightmare010
-Group=evilnightmare010
-# Directorio donde vive el proyecto y modulo app.
+# Directorio raiz del proyecto.
 WorkingDirectory=/home/evilnightmare010/servidores
-# PATH del entorno virtual para resolver dependencias Python.
-Environment="PATH=/home/evilnightmare010/servidores/.venv/bin"
-# Ruta explicita del archivo SQLite.
-Environment="DATABASE_URL=sqlite:////home/evilnightmare010/servidores/items.db"
-# Arranque de Uvicorn en puerto 8010 para evitar conflicto con otros servicios.
-ExecStart=/home/evilnightmare010/servidores/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8010
+# Carpeta local para persistir el archivo SQLite aunque el contenedor se elimine.
+ExecStartPre=/bin/mkdir -p /home/evilnightmare010/servidores/items_data
+# Elimina contenedor previo si quedo remanente de una ejecucion anterior.
+ExecStartPre=/bin/bash -lc '/usr/bin/docker rm -f items-api >/dev/null 2>&1 || true'
+# Construye la imagen usando el Dockerfile del proyecto.
+ExecStartPre=/usr/bin/docker build -t items-api:latest /home/evilnightmare010/servidores
+# Ejecuta el contenedor y expone la API en localhost:8010.
+ExecStart=/usr/bin/docker run --name items-api --rm -p 8010:8010 -e DATABASE_URL=sqlite:////app/data/items.db -v /home/evilnightmare010/servidores/items_data:/app/data items-api:latest
+# Intenta detener el contenedor al apagar el servicio.
+ExecStop=-/usr/bin/docker stop items-api
 Restart=always
 RestartSec=5
+TimeoutStartSec=0
 
 [Install]
 WantedBy=multi-user.target
